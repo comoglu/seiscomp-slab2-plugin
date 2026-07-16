@@ -14,6 +14,7 @@
 
 #define SEISCOMP_COMPONENT DepthLookupSlab2
 
+#include <seiscomp/core/plugin.h>
 #include <seiscomp/seismology/depthlookup.h>
 #include <seiscomp/geo/feature.h>
 #include <seiscomp/geo/featureset.h>
@@ -207,3 +208,10 @@ class Slab2DepthLookup : public Seiscomp::Seismology::DepthLookup {
 
 
 REGISTER_DEPTH_LOOKUP(Slab2DepthLookup, "Slab2");
+
+
+ADD_SC_PLUGIN(
+	"Slab2 depth-lookup backend using USGS Slab2.0 depth-contour BNA files",
+	"comoglu@gmail.com",
+	1, 0, 0
+)
