@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<seiscomp>
+	<plugin name="Slab2DepthLookup">
+		<extends>global</extends>
+		<description>
+			Slab2 depth-lookup plugin for SeisComP. Implements the DepthLookup
+			interface using USGS Slab2.0 depth-contour BNA files. Modules that
+			support the DepthLookup interface (e.g. scautoloc) can use this
+			plugin by setting depthLookup = Slab2 and loading the plugin via
+			the plugins parameter.
+
+			Inside a Slab2 zone the plugin returns the slab contour depth and
+			also provides both slab and shallow crustal depths as candidates
+			for dual-seismicity evaluation. Outside all zones it falls back to
+			depths.slab2.fallback.
+
+			BNA files must be organised as:
+			  depths.slab2.directory/&lt;depth_km&gt;/&lt;zone&gt;.bna
+			e.g.  .../020/sunda.bna, .../040/sunda.bna, ...
+
+			The recommended location is @DATADIR@/spatial/vector/slab2, which
+			is also used for map display in scolv/scmv. USGS Slab2.0 data
+			(Hayes et al. 2018) at 20 km intervals is available from the
+			seiscomp-slab2-plugin repository.
+		</description>
+		<configuration>
+			<group name="depths">
+				<group name="slab2">
+					<parameter name="directory" type="path">
+						<description>
+							Path to the directory containing Slab2.0 BNA
+							depth-contour files, organised as
+							&lt;dir&gt;/&lt;depth_km&gt;/&lt;zone&gt;.bna.
+							Defaults to @DATADIR@/spatial/vector/slab2.
+						</description>
+					</parameter>
+					<parameter name="fallback" type="double" default="10" unit="km">
+						<description>
+							Default depth returned for locations outside all
+							Slab2 zones.
+						</description>
+					</parameter>
+					<parameter name="maxFallback" type="double" default="1000" unit="km">
+						<description>
+							Maximum depth returned for locations outside all
+							Slab2 zones.
+						</description>
+					</parameter>
+				</group>
+			</group>
+		</configuration>
+	</plugin>
+</seiscomp>
